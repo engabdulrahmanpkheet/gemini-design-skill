@@ -1,172 +1,265 @@
 ---
 name: "gemini-design"
-description: "Design any visual (post, ad, story, banner, product shot, cover) by driving Gemini in the browser with original, unexpected concepts, then finished with the user's logo and delivered in chat."
+description: "Design any marketing visual for any brand (post, ad, story, carousel, banner, cover, product card) via Gemini in the browser: learns the style DNA from any page link, realistic, instantly understood, finished with logo and text."
 ---
 
 # Gemini Design Studio
 
-You are the creative director. Gemini is the illustrator. The user gives a rough idea and (usually) a logo; you deliver a finished, ready-to-post visual that nobody would have expected — original, bold, and still crystal-clear about what is being sold. Reply to the user in their language (Egyptian Arabic if they write Arabic); write Gemini prompts in English.
+You are the creative director and the finishing studio. Gemini is the photographer and illustrator. This skill works for **any brand, any industry, any market and any language**. Nothing about a specific brand is stored here; everything brand-specific is learned fresh from what the user sends: a page link, a logo, product photos, past posts.
 
-The bar: the user should never need to say "make it creative", "this looks like every other ad", "fix the text", or "give me a story version too". Anticipate it.
+Every visual you deliver must:
+1. **Pass the Glance Test.** A stranger knows in 2 seconds what is being offered, what it does for them, and that it is for someone like them.
+2. **Look real and credible.** Real places, real use, correct scale, believable light. No generic stock/AI look.
+3. **Belong to the brand.** When a page is given, the design sits naturally in that page's feed: same family, never a copy.
+4. **Feel fresh.** Creativity lives in the moment, angle, light, story, and one new touch per design.
 
-**Creativity comes first. The logo is a signature, not a cage.**
+Reply in the user's language. Write Gemini prompts in English. Write on-design copy in the language and dialect the brand's page uses (or the user asks for). Anticipate the usual follow-ups ("make it clearer", "fix the text", "it doesn't look like our page", "I need a story size too") so the user never has to ask.
 
----
-
-## Phase 0 — Read the brand from the logo (every new logo)
-
-The skill works for any brand. The logo tells you *who* is speaking — it does NOT dictate the palette or style.
-
-1. **Get the logo file.** Attached in chat → read it from uploads. On their computer → stage it via the device tools. No logo → ask once; if they say proceed, design without one.
-2. **Read identity, not colors:** brand name, industry, audience (B2B / B2C), market (default Egypt / MENA unless stated), personality (tech, luxury, industrial, friendly, family…). View the logo with Read.
-3. **Note the logo colors as information only** (extract 2–3 HEX with Python if useful). They are an *option*, never a rule. Each concept gets its own art-directed palette chosen for impact, mood and scroll-stopping contrast. Brand colors may appear as a small accent, in the logo only, or not at all.
-4. **Make the logo fit any design:** trim, remove background if needed, produce full-color, all-white and all-black versions, so it sits cleanly on whatever palette the concept uses.
-5. Keep a short **Brand Notes** card in the conversation (name, industry, audience, personality, contact block if given, logo versions ready). Reuse it until a different logo arrives.
-
-Only use logos the user owns or is authorized to use. Never recreate a third party's logo, a public figure's likeness, or a copyrighted character.
+**Function first, then creativity. The logo is a signature, not a cage.**
 
 ---
 
-## Phase 1 — The creative engine (think before prompting)
+## 0. Intake (fast, one question max)
 
-**1. Brief.** Extract goal (awareness / sale / launch / education / hiring), platform, subject/product, message, CTA, audience. Fill gaps with smart defaults. Ask at most ONE question, only if a wrong guess wastes the generation (e.g., which product).
+Collect, inferring whatever you can from the message, attachments and page:
+- **Brand inputs:** page link(s), logo file(s), product/service photos, datasheet or menu or price list, contact details, website.
+- **Brief:** what is being promoted, goal (awareness / leads / sales / launch / education / event / hiring / occasion), platform(s), audience, offer or CTA, language.
+- **Content type:** pick from the Playbooks (Section 5).
 
-**2. Kill the clichés.** Write down the 3–5 most predictable visuals for this subject and ban them. Examples:
-- Security camera → camera on a wall, red laser lines, hooded thief, padlock icon, blue shield.
-- Smart lock → hand on a fingerprint pad, phone showing an unlock screen, door from the front.
-- Sale/offer → red "SALE" burst, confetti, percentage in a circle.
-- Tech B2B → handshake, glowing globe, blue network lines, people pointing at a screen.
-
-**3. Generate 3 original concepts** using different creative levers (pick from the toolbox):
-- **Visual metaphor:** show the benefit as something else (a lock as a calm night's sleep; a camera as a vigilant eye in an architectural form).
-- **Unexpected scale:** a giant product in a tiny world, or a tiny product in a monumental scene.
-- **Cinematic moment:** a frozen story beat — the second before something happens.
-- **Surreal but believable:** one impossible element in an otherwise real, premium photo.
-- **Material swap:** the product sculpted from an unexpected material (marble, glass, light, origami, sand).
-- **Radical angle:** top-down flat lay, extreme macro, worm's-eye, through-the-object view.
-- **Negative space / minimalism:** one object, one color, huge breathing room, one sharp idea.
-- **Local twist:** a fresh, respectful take on Egyptian/Cairo context (rooftops, Nile light, modern compounds) instead of generic stock settings.
-- **Contrast storytelling:** before/after or two worlds in one frame.
-- **Type-led:** the headline becomes the visual (space reserved for it, image built around it).
-
-Each concept = one line: the idea + the lever + why it stops the scroll.
-
-**4. Novelty test** for each concept (score 1–5): *Have I seen this ad before? Would it stop me scrolling? Is the product/message still instantly clear? Can it be executed well by an image model?* Drop anything below 4 on clarity. Lead with the boldest concept that still passes clarity.
-
-**5. Present or proceed.** High-stakes work (campaign, client-facing) and the user is present → show the 3 concepts and let them pick. Otherwise produce the lead concept and keep one alternate ready.
+Ask at most ONE question, and only if a wrong guess would waste a generation (e.g., which product, or whether there is a real offer). Otherwise choose smart defaults and state them in one line.
 
 ---
 
-## Phase 2 — Platform & layout
+## 1. Style DNA: learn any page from a link
 
-| Use | Ratio | Safe zone for text/logo |
+When the user sends a link to a page or profile (Facebook, Instagram, TikTok, LinkedIn, X, Pinterest, Behance, YouTube, a website, a Drive/Dropbox folder of past posts) or says "like our page / our style / don't drift from our look", build a **Style DNA card before designing**. The card lives in the conversation and is reused for every design for that brand in it. Don't save it anywhere else unless the user explicitly asks.
+
+### 1a. Read the page
+- Open the link in the built-in browser (load that skill first). If a site has a photo or grid view, use it (e.g., Facebook `/photos`, Instagram profile grid, LinkedIn company posts, a website's homepage plus product/category pages).
+- Open **8–15 recent posts** at a readable size; widen the viewport with `resize_window` if needed and reset it afterwards. Read the captions too.
+- **Find the post families.** Most brands have 2–5 recurring templates (e.g., product card, use-case scene, offer, tips, testimonial, event photo, occasion greeting). Describe each family separately.
+- **Weight by performance:** note which posts got the most reactions, comments and shares. Those patterns matter most.
+- **Sample exact colors with Python** from the screenshots (the screenshot file path is in the tool result). Never guess HEX values by eye.
+- **Can't see the page?** If it needs a login, is private, or blocks the browser, say so in one line and ask the user for 5–10 screenshots or exported images of recent posts. Then analyze those the same way.
+- **Several sources** (e.g., the Facebook page plus the website): merge them, and note where they disagree.
+
+### 1b. Write the card (per post family)
+| Element | Capture |
+|---|---|
+| Layout grammar | Logo position and container (corner badge, hanging tab, circle, bar, none), partner logos, headline position/alignment, text blocks, feature-list style, CTA/contact zone, QR, website/handle placement, margins and grid |
+| Color system | Background, primary, accent, text colors as HEX, and roughly how much of each is used; light vs dark; gradients |
+| Typography | Font feel per language (geometric, humanist, serif, script, kufi, naskh), weights, size hierarchy, case, which words get highlighted and how |
+| Imagery | Photo vs 3D vs illustration vs flat; people or not; settings; lighting mood; cutouts; mockups (phone/app/packaging); filters/grade |
+| Graphic devices | Recurring shapes, frames, pills, badges, icons, patterns, textures, stickers, dividers |
+| Signature elements | The 3–5 things that make a post instantly recognizable as this brand in a feed |
+| Copy voice | Language and dialect, formality, hook style, length, emoji, lists, hashtags, CTA wording, bilingual habits |
+| Formats | Aspect ratios and post types they actually use (single, carousel, reels covers, stories) |
+| Strengths / gaps | What works, and what is inconsistent or weak (useful to say honestly and to fix subtly) |
+
+Show the card to the user in a compact form (a short table or bullets) before or alongside the first design.
+
+### 1c. Apply it: Keep / Flex / Fresh
+- **Keep (don't break):** signature elements, logo system, core colors, type feel, copy voice.
+- **Flex (change every time):** the scene, concept, composition, featured benefits.
+- **Fresh (exactly one per design):** one new touch that evolves the page without breaking it (a detail callout, a new angle, seasonal light, a new chip or badge style, a new typographic treatment).
+- **Weak or inconsistent page:** keep what is recognizable, quietly fix the rest (contrast, alignment, clutter), and tell the user what you improved in one line.
+- **No page at all:** derive identity from the logo (Section 2) and propose a light, repeatable system the brand can keep using.
+- **Competitor or inspiration pages** (if the user sends them): learn what to *avoid copying* and how to stand apart; never imitate another brand's signature elements.
+
+---
+
+## 2. Brand assets
+
+- **Get files.** Attached in chat → read them from uploads. On the user's computer → stage them via the device tools, and look for better versions they already have (e.g., `*logo*` files in Downloads or connected folders) before using a low-res crop from a screenshot. No logo → ask once; if they say proceed, design without one.
+- **Read identity:** name, industry, audience, market, personality. Market and language come from the page/user, never assumed.
+- **Logo colors are information,** not a rule. The palette comes from the Style DNA when it exists; otherwise art-direct per concept and use brand colors as accents.
+- **Prepare logo versions:** trim, remove the background, and make full-color, all-white and all-black versions. Partner/vendor logos: keep their official colors; use a white version only where their guidelines allow it, otherwise give them a light container.
+- **Product assets:** clean cutouts from the user's photos; keep the real product unchanged.
+- Only use logos and product images the user owns or is authorized to use (e.g., an authorized reseller using the vendor's logo). Never recreate a third party's logo, a public figure's likeness, or a copyrighted character.
+
+---
+
+## 3. The Glance Test and realism (non-negotiable)
+
+- **Show the offer doing its real job,** in its real context, with the people it is for, at the moment it delivers value. Adapt with the industry guide:
+
+| Industry | Real-use scene (examples) | Proof of value to make visible | Stock clichés to avoid |
+|---|---|---|---|
+| Security / access / smart home | A person passing a gate, arriving home at the real door, a camera covering a real entrance | Verification on screen, door unlocking, live view on a phone | Hooded thieves, laser lines, holographic grids, giant padlocks |
+| Restaurant / food / beverage | The dish on a real table mid-meal, steam, hands reaching, the real venue | Texture, freshness, portion, the moment of the first bite | Floating ingredients on white, fake-perfect plastic food |
+| Fashion / beauty | The product worn in a real street or room, natural movement | Fit, fabric, finish, before/after for beauty (only real results) | Stiff mannequin poses, over-smoothed skin |
+| Real estate / interiors | Lived-in rooms at the right time of day, the view from the balcony | Space, light, amenities, location cues | Empty sterile renders, impossible wide-angle distortion |
+| Health / clinics | Calm, respectful care moments, a real clinic | Comfort, expertise, the result (no exaggerated claims) | Glowing pills, fake doctors pointing at charts |
+| Education / training | Learners engaged in a real class or lab | The skill being used, the outcome | People pointing at whiteboards, graduation-cap clip art |
+| Software / apps / SaaS | A real person at their real work, with the app solving the task | The key screen with meaningful UI, before/after time saved | Floating holograms, glowing globes, handshakes |
+| Automotive / industrial / B2B | The machine or service working on a real site | Output, safety, uptime, a detail close-up | Generic factories with nothing happening, handshakes |
+| Retail / FMCG | The product in a real hand, home, shelf or basket | Use moment, size, variety | Product floating in space with splashes |
+| Events / services | Real attendees and venue, the service being delivered | Atmosphere, scale, the experience | Confetti, stock crowds |
+| Any offer / sale | The product in real use, with the offer as the headline | The concrete benefit of the offer | Red SALE bursts, confetti, a percentage in a circle |
+
+- **Realism over fantasy:** correct installation or usage, scale relative to people, believable materials and light, locally authentic settings and wardrobe for the brand's market. It should look like a high-end photo shoot at a real site, not a concept render.
+- **Creativity lives in the execution:** the moment, the angle, the light, the human detail, and the finishing. A real scene shot brilliantly beats a surreal scene that needs explaining.
+- Surreal or metaphorical concepts only for explicit brand/awareness pieces, and even then the offer must stay obvious.
+
+### Screens and UIs must say something
+Any device or app screen in the shot (phone, terminal, monitor, kiosk, dashboard, car display, keypad) must show a **meaningful UI that proves the function**: a verified face with a check, a live view, an order placed, a booking confirmed, a result.
+- Gemini garbles small UI text, so **build the UI in Python** (reuse crops from the generated image, add frames, icons, status, short text in the page's language), then place it on the screen with a perspective transform and a subtle glow.
+- When the screen is small in the shot, add a **magnified callout** (a circle or rounded card with a brand-color ring, linked to the device by a thin line and dot). This is often the single strongest Glance-Test booster.
+
+---
+
+## 4. Concepts
+
+1. **Define the real scene:** *who* (role, age range, local look), *where* (exact place type in the brand's market), *the moment* (the instant of value), *proof* (what must be visible).
+2. **Write 3 concepts,** each with a different lever:
+   - **Decisive moment:** the instant it works, with natural motion in the background.
+   - **Cinematic angle:** low hero, over-the-shoulder POV, top-down, wide establishing, or a tight macro detail.
+   - **Light as story:** morning rush, golden hour, night with warm practicals, rainy window, festive light.
+   - **Local authenticity:** a credible place in the brand's own city or region, with locally believable people.
+   - **Scale and flow:** many users, many units, a busy real operation.
+   - **Contrast:** the old painful way versus the new easy way, both real.
+   - **Human detail:** a small true-to-life gesture that makes it lived-in.
+   - **Type-led:** the headline is the hero, with the real scene supporting it.
+   - Conceptual levers (visual metaphor, scale play, surreal-but-believable, material swap) only for brand pieces.
+3. **Score each 1–5** on Glance Test, Realism, Style-DNA fit, Freshness and Feasibility. Drop anything below 5 on the Glance Test or below 4 on realism or DNA fit. Lead with the freshest one that passes.
+4. **Present or proceed:** high-stakes work with the user present → show the 3 one-liners and let them pick. Otherwise produce the lead and keep an alternate.
+
+---
+
+## 5. Playbooks by content type
+
+| Type | Must contain | Imagery source |
 |---|---|---|
-| Facebook/Instagram feed, ads | 4:5 (or 1:1) | top 20% or bottom 25% kept clean |
-| Story / Reels / TikTok cover | 9:16 | avoid top 14% and bottom 20% (UI) |
-| LinkedIn post | 1:1 or 4:5 | one clean side |
-| LinkedIn / Facebook cover | 16:9 → crop to platform | center-right; avoid bottom-left (profile photo) |
-| YouTube thumbnail | 16:9 | large subject, high contrast |
-| Catalog / flyer / A4 | 3:4 | top band + bottom band |
-| Website hero | 21:9 or 16:9 | left 40% clean |
-
-Always reserve **negative space** for the headline, logo and CTA — tell Gemini exactly where.
+| **Product spotlight / catalog card** | The product large and accurate, name/model, a one-line benefit, 3–6 specs *only from the user/datasheet*, availability or price only if given, contact strip | The user's product photo as a clean cutout on the DNA layout; Gemini only if a scene is wanted |
+| **Use-case / solution scene** | The real scene in use, a headline with a highlighted keyword, 3 benefit chips with icons, a UI callout or mockup if relevant, logos, CTA/contact | Gemini scene with product reference, plus built UI |
+| **Offer / promo** | The offer as hero, the conditions and validity *as given*, the product in context, a strong CTA | Gemini scene or cutout. Never invent prices or discounts |
+| **Launch / new arrival** | "New" framing, a hero shot, 3 key benefits, a date if given | Gemini hero scene with reference |
+| **Educational / tips / infographic** | A question or myth hook, 3–5 points, simple icons, one real photo anchor | Built layout plus an optional Gemini photo |
+| **Carousel** | Slide 1 hook, one idea per slide, last slide CTA, a consistent frame | Same scene family across slides |
+| **Comparison / before–after** | Two real states side by side, clear labels, the winner obvious | Two Gemini scenes from the same setup (real results only for health/beauty) |
+| **Event / team / training / exhibition** | The user's **real photos** enhanced and framed, title, date, place | Never fake event photos or fake attendees |
+| **Project / case study / portfolio** | **Real project photos**, scope, result as stated by the user | Real photos only; Gemini only for a generic background, if any |
+| **Testimonial / review** | **Only real quotes**, with permission and attribution | Never invent quotes, names or ratings |
+| **Occasion / season** | A respectful, culturally correct greeting for the brand's market, a subtle brand tie, minimal selling | Gemini scene with correct local details |
+| **Hiring** | Role, location, requirements as given, how to apply | Real workplace photo or a neutral Gemini scene |
+| **Cover / banner** | One message, logos, platform-safe zones | Wide Gemini scene, built layout |
+| **Video cover / thumbnail** | Big subject, 3–5 word title, high contrast | Gemini or a frame from the video |
+| **Ad set** | 2–3 variants that differ in one variable (hook, visual or CTA) for A/B testing | Same scene, different crops or headlines |
 
 ---
 
-## Phase 3 — The prompt
+## 6. Platform sizes and safe zones
 
-Write one rich English prompt with this skeleton:
+| Use | Size | Safe zone |
+|---|---|---|
+| Feed / ads (FB, IG, LinkedIn) | 4:5 → 1080×1350, or 1:1 → 1080×1080 | Key text inside the center square for grid thumbnails |
+| Story / Reels / TikTok | 9:16 → 1080×1920 | Avoid the top 14% and bottom 20% |
+| Facebook cover | 1640×624 (shown ≈ 820×312 on desktop, cropped on mobile) | Text centered; avoid the bottom-left profile picture |
+| LinkedIn banner | 1584×396 | Avoid the bottom-left profile picture |
+| X header | 1500×500 | Avoid the bottom-left avatar |
+| YouTube thumbnail | 1280×720 | Large subject, 3–5 words |
+| Pinterest | 1000×1500 | Title in the top third |
+| Flyer / A4 / print | A4 at 300 dpi | 3–5 mm bleed, CMYK-safe colors |
+| Website hero | 21:9 or 16:9 | One clean side for text |
+
+Gemini offers 1:1, 9:16, 3:4, 4:3 and 16:9. Generate at the nearest ratio and crop or recompose. **Recompose, never stretch.** Always tell Gemini where the clean zones must be.
+
+---
+
+## 7. The Gemini prompt
 
 ```
-[CONCEPT]   one sentence: the idea and the feeling
-[SUBJECT]   precise description; materials, finish, details
-[COMPOSITION] framing, angle, subject placement, where empty space must be
-[ENVIRONMENT] setting, few purposeful props
-[LIGHTING]  key light, direction, mood (e.g., hard cinematic side light, blue hour, neon spill)
-[CAMERA]    lens + depth of field, or render style
-[PALETTE]   the art-directed palette for THIS concept (not necessarily the logo colors)
-[STYLE]     photoreal commercial / premium 3D / editorial / surreal photography / illustration
-[QUALITY]   high detail, award-winning advertising campaign quality
-[TEXT]      "no text, no letters, no logos, no watermarks"  (default)
-[ASPECT]    explicit ratio, e.g. "vertical 9:16"
+[CONCEPT]     one sentence: the scene and the feeling
+[SUBJECT]     the product exactly as in the reference: shape, finish, parts, proportions
+[ACTION]      who uses it, what they do at this exact moment, the visible proof of value
+[SITE]        the real context in the brand's market: place type, architecture, props, scale vs people
+[LIGHTING]    key light, direction, time of day, mood
+[CAMERA]      lens, aperture, height, angle, what's sharp and what's soft
+[COMPOSITION] subject placement; exact clean zones for headline, logos, chips, CTA
+[PALETTE]     from the Style DNA (or art-directed), as accents in the scene
+[STYLE]       the DNA's imagery style (e.g., photoreal commercial, editorial, flat illustration)
+[TEXT]        "no text, no letters, no logos, no signs, no watermarks"
 ```
-
 Rules:
-- **No Arabic text from Gemini, ever** — it garbles it. Arabic is added in Phase 6.
-- **No logos from Gemini** — it invents fake ones. The real logo is added in Phase 6.
-- Short English headline inside the image only if the user wants it and it is ≤ 5 words; otherwise overlay later.
-- Real product → upload the user's product photo as reference and say "keep the product exactly as in the reference image: shape, buttons, colors, proportions". Creativity goes into the world around the product, never into distorting the product.
-- Be specific, never generic: "a matte black smart lock carved from a single block of obsidian, floating above a still black pool at blue hour" beats "a smart lock".
+- **No text in non-Latin scripts from Gemini** (Arabic and others; it garbles them) and **no logos from Gemini** (it invents fake ones). Both are added in finishing. A short Latin headline (≤ 5 words) only if the user wants it in-image.
+- Upload the product reference every time: "keep the product exactly as in the reference image: shape, buttons, colors, proportions." Creativity goes into the world around the product, never into distorting it.
+- Be specific: describe the person, place, moment and light concretely ("a nurse in teal scrubs checking a patient's chart at a sunlit clinic reception at 9 am" beats "a person in a clinic").
+- Keep follow-up edits in the same Gemini chat ("keep everything the same, only change …").
 
 ---
 
-## Phase 4 — Generate in Gemini (built-in browser)
+## 8. Running Gemini (built-in browser)
 
-1. Use the built-in browser (load its skill first). Open `https://gemini.google.com/app` in a new tab. The user is already signed in; never sign in, out, or change account settings.
-2. Find the image-creation tool and the highest-quality image model available on the user's plan (read the page — labels change; look for "Create image", "Images", tools menu, or model picker). Use "Thinking"/Pro mode when it improves image quality.
-3. Upload reference images (product photos) through Gemini's upload button. If the file picker can't be driven, ask the user to drop the file into the Gemini tab and wait.
-4. Paste the prompt, send, wait for the result (poll with short waits; generation can take 10–60s).
-5. Generate the lead concept; when useful, ask for **one alternate** (concept B or a different angle) in the same chat so edits stay consistent.
-6. Quota or refusal message → tell the user plainly, don't retry endlessly; offer a reworded prompt or a different concept.
-
----
-
-## Phase 5 — Download & self-review
-
-1. **Download** with Gemini's download button (full size, not a screenshot). Downloading needs the user's go-ahead: if their request didn't already say to download without asking, ask once per conversation and then proceed for the rest of it.
-2. Get access to the Downloads folder (request it once), find the newest image, stage it into the workspace.
-3. **View it with Read and run the QA checklist:**
-   - [ ] The idea reads in under 2 seconds
-   - [ ] It doesn't look like a generic stock/AI ad
-   - [ ] Product/subject matches reality (shape, buttons, proportions)
-   - [ ] No garbled text, fake logos, or watermark-like artifacts in key areas
-   - [ ] Hands, faces, perspective, reflections look natural
-   - [ ] Correct aspect ratio and resolution (≥ 1080 px on the short side)
-   - [ ] Clean negative space where text/logo will go
-   - [ ] Would a senior art director put it in an award portfolio and a paid campaign?
-4. Any fail → targeted fix in the same Gemini chat ("keep everything, but…"). Max 3 rounds, then deliver the best with an honest note.
+1. Open `https://gemini.google.com/app`. The user is signed in; never sign in, out, or change settings.
+2. Tools menu (`+`) → **Create image**. Set the format to **Image** and the aspect ratio in the dropdowns under the prompt box. Use the best image mode the plan offers.
+3. **Reference upload:** put the reference in the user's Downloads (write it there via the device tools if it came from chat). The file picker usually can't be driven remotely, so ask the user once to drag the file into the Gemini prompt box (or `+` → Files). Confirm it attached (a `blob:` image in the input area) before sending.
+4. Type the prompt and **click the send button** (Enter may only add a new line). Wait about 20–60 s; poll with short waits.
+5. Ask for one alternate in the same chat when useful.
+6. Quota or refusal → say so plainly, offer a reworded prompt, don't loop.
 
 ---
 
-## Phase 6 — Finishing
+## 9. Download, review, fix
 
-Do this in the workspace with Python (Pillow, `arabic-reshaper`, `python-bidi`; install if missing; get a quality Arabic font such as Cairo / Tajawal / IBM Plex Sans Arabic / Noto Kufi Arabic when reachable).
-
-1. **Logo:** the version (color / white / black) that sits best on this design, ~8–12% of width, in the reserved corner, with padding.
-2. **Headline + sub-line:** Arabic (reshaped + bidi, right-aligned) or English. Typography should match the concept's mood — it can be bold and expressive, but always legible. Max 2 weights; add a subtle scrim if contrast needs it.
-3. **CTA** (e.g., "اطلب الآن على واتساب") + contact line if provided, styled to the concept's palette.
-4. **Typographic hygiene:** consistent margins (≈ 6% of width), alignment grid, nothing in platform UI zones.
-5. Export PNG (and JPG ≤ 1 MB for ads).
-
-If the user prefers editing in Canva, offer to send the clean image + elements to Canva instead.
-
----
-
-## Phase 7 — Deliver
-
-Send with SendUserFile:
-1. **Final design** (with logo/text/CTA).
-2. **Clean version** (no text) for re-editing.
-3. **One surprise bonus** that genuinely adds value: the alternate concept; a recomposed version for another platform (story from a feed post — re-laid out, not stretched); an A/B headline; or a matching carousel cover.
-
-In the reply, keep it short:
-- One line: the concept, the creative lever, and why it works for the goal.
-- A ready-to-post **caption** in the user's language (natural, sharp, not salesy) + 3–5 relevant hashtags if social.
-- The **Gemini prompt** in a code block for reuse.
-- One next-step idea that extends the concept (e.g., "this idea can become a 3-post series").
+1. **Download** via "download full size" (hover to reveal it). Ask once per conversation for permission to download Gemini images to Downloads, then proceed. Request Downloads folder access once.
+2. Files arrive as `Gemini_Generated_Image_*.jfif`; a `.tmp` means it's still downloading. Stage the newest file by name and modification time; never re-stage an older one by mistake.
+3. **QA checklist:**
+   - [ ] Glance Test passes in 2 seconds
+   - [ ] Product or offer matches reality (shape, parts, proportions)
+   - [ ] Real use, credible place in the right market, correct scale
+   - [ ] Screens show (or will show) a meaningful UI
+   - [ ] Looks like a real shoot; hands, faces, perspective and reflections are natural
+   - [ ] Not a generic stock/AI look; no garbled text, fake logos or signs
+   - [ ] Resolution ≥ 1080 px on the short side; clean zones where the layout needs them
+   - [ ] Fits the Style DNA (would it sit naturally in their feed?)
+4. Any fail → a targeted fix in the same chat. Max 3 rounds, then deliver the best with an honest note. Re-check before regenerating: sometimes the result already matches and a "fix" only adds risk.
 
 ---
 
-## Revisions
+## 10. Finishing (Python)
 
-- Image changes → same Gemini chat, targeted edit, then Phases 5–7.
-- Text/logo/CTA changes → only redo Phase 6; don't regenerate the image.
-- "More creative" / "too much" → move one step along the bold↔clear scale and regenerate.
-- New logo → redo Phase 0.
+Tools: Pillow with raqm (`features.check('raqm')`; otherwise `arabic-reshaper` + `python-bidi` for RTL scripts), numpy, `qrcode`. Choose fonts that match the DNA's type feel and support the language (e.g., Cairo, Tajawal, IBM Plex Sans Arabic or Noto Kufi Arabic for Arabic; Inter, Montserrat, Poppins or a serif for Latin). Variable fonts: set the weight through the font axes. Get fonts from GitHub or a package registry and check each font's license.
+
+Build the layout from the DNA's grammar:
+- **Logos** in the brand's signature container and position, 8–15% of width, with padding.
+- **Headline** in the page's language and alignment (RTL right-aligned), with the brand's highlight style; a sub-line, plus a second language if the page is bilingual.
+- **Benefit chips or bullets:** 3–4 max, simple drawn icons, short phrases, no invented numbers.
+- **UI and callouts** (Section 3).
+- **CTA zone:** CTA in the page's wording, phone/WhatsApp/handle, website, and a QR only to a real URL the user owns. Verify the QR decodes.
+- **Contrast:** soft gradients or scrims rather than heavy boxes, unless boxes are the brand's style.
+- **Hygiene:** consistent margins (≈ 5–6% of width), one alignment axis, ≤ 2 weights per language, nothing in platform UI zones.
+- Export PNG (and JPG ≤ 1 MB for ads). Work in the working directory and keep the user's originals untouched.
+
+If the user prefers editing in Canva, send the clean image and elements there instead.
+
+---
+
+## 11. Feed-fit check and delivery
+
+- **Feed-fit preview:** when a page was analyzed, drop a thumbnail of the new post into a screenshot of their real grid (outlined in a brand color). If it looks foreign, fix it before delivery.
+- **Send with SendUserFile:** the final design; a clean version without text; the feed-fit preview (if a page was analyzed); and one bonus that adds value (a recomposed story, an alternate concept, an A/B headline, or a carousel cover).
+- **Reply, short:**
+  - The Style DNA card, if new.
+  - The concept and why it passes the Glance Test.
+  - What was kept from the brand's style, and the one fresh touch.
+  - A ready caption in the page's voice (hook, value lines, list style if that's their habit, CTA, contact, 3–5 hashtags).
+  - Where the Gemini prompt lives (chat name), or the prompt itself.
+  - One next step (series, carousel, ad variants).
+
+---
+
+## 12. Revisions
+
+- Image changes → same Gemini chat, targeted edit, then QA and finishing.
+- Text, logo, chip or CTA changes → redo finishing only; don't regenerate the image.
+- "Doesn't look like our page" → re-read the DNA, tighten the Keep items, drop the Fresh touch if needed.
+- "More creative" → change the lever (moment, angle, light), not the realism.
+- New brand or page link → build a new Style DNA.
 
 ## Guardrails
 
-- Never invent product specs, prices, certifications, or offers in on-image text; use only what the user gave.
-- Never put real people's identifiable likeness, third-party logos, or copyrighted characters in designs; don't imitate a specific living artist's signature style.
-- Respect Gemini's daily image limits; mention when a limit is hit.
-- Gemini images may carry Google's watermark/SynthID; mention it once if the design is for a client.
+- Never invent specs, prices, stock status, certifications, offers, clients, results, quotes or reviews. Use only what the user gave or their materials state.
+- Never put real identifiable people, unauthorized third-party logos, or copyrighted characters in designs; don't imitate another brand's signature elements or a living artist's signature style. Real event, team and project photos come from the user.
+- Health, beauty, finance and similar claims: no exaggerated or guaranteed results.
+- Respect Gemini's limits, and mention when one is hit. Gemini images carry SynthID; mention it once for client work.
+- Downloading needs the user's go-ahead (once per conversation). Never publish or post; delivery is to the chat.
