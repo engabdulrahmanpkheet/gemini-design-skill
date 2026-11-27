@@ -1,7 +1,9 @@
 # Gemini Design Studio — a Claude Skill
 
-**Turn Claude into a creative director that uses Google Gemini as its illustrator.**
-Send a rough idea and your logo. Claude comes up with original concepts, writes an expert prompt, generates the image in Gemini, checks it, adds your logo, headline (including properly rendered **Arabic**), and CTA, then hands back a ready-to-post design.
+**Turn Claude into a creative director that uses Google Gemini as its photographer.**
+Send a page link, your logo, and a rough idea. Claude learns your brand's visual style from the page, plans a realistic scene that explains your product at a glance, generates it in Gemini, checks it, and finishes it with your logo, headline (with properly rendered **Arabic** and other RTL text), and CTA. You get back a post that fits your feed and is ready to publish.
+
+Works for **any brand, any industry, any language**. No brand is hard-coded in the skill; every brand is learned fresh from what you send.
 
 > 🇪🇬 [النسخة العربية بالأسفل](#بالعربي)
 
@@ -9,22 +11,24 @@ Send a rough idea and your logo. Claude comes up with original concepts, writes 
 
 ## What it does
 
-| Phase | What happens |
+| Step | What happens |
 |---|---|
-| **0. Brand read** | Reads identity from your logo (name, industry, personality). Logo colors are *optional*. Each concept gets its own art-directed palette. Prepares color / white / black logo versions. |
-| **1. Creative engine** | Lists the cliché visuals for your subject and bans them. Builds 3 original concepts from 10 creative levers (visual metaphor, unexpected scale, cinematic moment, surreal-but-believable, material swap, radical angle…). Scores each one on novelty and clarity. |
-| **2. Layout** | Picks the right aspect ratio and safe zones for the platform (feed, story, LinkedIn, cover, thumbnail, catalog, web hero). |
-| **3. Prompt** | Writes a structured English prompt (concept, subject, composition, lighting, camera, palette, style). Asks for no text and no logos, so Gemini doesn't garble either. |
-| **4. Generate** | Drives `gemini.google.com` in the browser with your own Gemini subscription. Uploads product references so the real product stays accurate. |
-| **5. QA** | Downloads the full-resolution image and runs an 8-point check. Fixes issues for up to 3 rounds. |
-| **6. Finish** | Adds the logo, headline, and CTA with Python, with correct Arabic shaping and RTL. |
-| **7. Deliver** | Final design, a clean version, one bonus (alternate concept, another platform size, or an A/B headline), a caption, and the prompt for reuse. |
+| **Style DNA** | Reads any page link (Facebook, Instagram, TikTok, LinkedIn, X, Pinterest, Behance, YouTube, a website, or a folder of past posts). Finds your post families and weights the ones with the best engagement. Samples exact colors with code and writes a style card: layout grammar, colors, typography, imagery, signature elements, copy voice, formats. |
+| **Keep / Flex / Fresh** | Keeps what makes your page recognizable, changes the scene and concept every time, and adds exactly one fresh touch per design. |
+| **Glance Test** | Every design must explain *what it is, what it does, and who it's for* in 2 seconds. It shows the product in real use, in a real place, at the moment it delivers value. An industry guide covers security, food, fashion, real estate, health, education, SaaS, industrial, retail, and events. |
+| **Smart screens** | Any device or app screen in the shot gets a meaningful UI built in code (for example, a verified face with a check, or an order confirmed). Small screens also get a magnified callout. |
+| **Playbooks** | 15 content types: product card, use-case scene, offer, launch, tips/infographic, carousel, before/after, event, case study, testimonial (real quotes only), occasion, hiring, cover, thumbnail, and A/B ad sets. |
+| **Generate** | Drives `gemini.google.com` in the browser with your own Gemini account. Uploads your product photo so the real product stays accurate. |
+| **QA** | Downloads the full-resolution image and runs a checklist. Fixes issues for up to 3 rounds. |
+| **Finish** | Adds the logo, headline, benefit chips, callouts, CTA, and QR code (verified) with Python, following your page's layout grammar. |
+| **Feed-fit preview** | Places the new post inside a screenshot of your real grid so you can see it belongs. |
+| **Deliver** | Final design, a clean version, the feed-fit preview, one bonus (story size, alternate, or A/B headline), a caption in your page's voice, and the prompt. |
 
 ## Requirements
 
-- **Claude** with Skills enabled. The **Claude desktop app** is recommended, because the skill uses Claude's built-in browser to operate Gemini.
+- **Claude** with Skills enabled. The **Claude desktop app** is recommended, because the skill uses Claude's built-in browser to read pages and operate Gemini.
 - A **Google account signed in to Gemini** in that browser. Any plan works; image limits depend on your plan.
-- Claude needs access to your **Downloads** folder so it can pick up the generated image. It asks once.
+- Claude asks once for access to your **Downloads** folder so it can pick up generated images.
 
 No Gemini API key or billing is needed. The skill uses the Gemini web app.
 
@@ -42,17 +46,18 @@ cp -r gemini-design-skill/gemini-design ~/.claude/skills/
 
 ## Use it
 
-Attach your logo and describe the design, for example:
+Attach your logo and product photo, add your page link, and describe the post. For example:
 
-> "Facebook ad for a smart lock with a built-in camera, CTA: order on WhatsApp"
-> "LinkedIn cover for an access-control company"
-> "صمم بوست انستجرام لعرض خصم 20% على كاميرات المراقبة"
+> "Here's our Instagram: instagram.com/yourbrand. Make a launch post for this espresso machine, CTA: order on our website"
+> "Use our Facebook page style and make an offer post for these smart locks"
+> "صمم بوست بنفس ستايل صفحتنا ده لجهاز الحضور والانصراف"
 
 ## Notes and limits
 
-- Gemini has daily image limits, and its images may carry Google's watermark / SynthID.
-- On-image text uses only what you provide. The skill never invents prices, specs, or offers.
-- No third-party logos, real people's likenesses, or copyrighted characters.
+- Gemini has daily image limits, and its images carry SynthID.
+- On-image text uses only what you provide. The skill never invents prices, specs, results, quotes, or reviews.
+- Event, team, and project posts use your real photos. No fake people at real events.
+- No unauthorized third-party logos, real people's likenesses, or copyrighted characters.
 
 ## License
 
@@ -62,14 +67,15 @@ Attach your logo and describe the design, for example:
 
 ## بالعربي
 
-**Skill لـ Claude بيخليه يشتغل كمدير إبداعي، وGemini هو اللي بيرسم.**
-ابعت اللوجو وفكرة بسيطة. Claude بيعمل الآتي:
-- يطلّع 3 أفكار مختلفة بعد ما يستبعد الأفكار المستهلكة.
-- يكتب برومبت احترافي.
-- يولّد الصورة في Gemini بحسابك.
-- يفحص الجودة.
-- يحط اللوجو والعنوان بخط **عربي سليم** والـ CTA.
-- يسلّمك التصميم جاهز للنشر، ومعاه كابشن والبرومبت.
+**Skill لـ Claude بيخليه يشتغل كمدير إبداعي، وGemini هو المصوّر.**
+ابعت لينك صفحتك واللوجو والفكرة. Claude هيعمل الآتي:
+- يقرا ستايل الصفحة ويطلّع منه **Style DNA**، فيه الألوان بالكود، والخطوط، وترتيب العناصر، والعناصر اللي بتميّزك، وأسلوب الكلام.
+- يصمم مشهد واقعي يشرح المنتج من أول نظرة.
+- يولّد الصورة في Gemini بحسابك ويراجع جودتها.
+- يحط اللوجو والعنوان بخط **عربي سليم**، والـ CTA، وQR.
+- يوريك البوست الجديد وسط بوستات صفحتك الحقيقية، عشان تتأكد إنه ماشي معاهم.
+
+بيشتغل مع **أي براند وأي مجال وأي لغة**، ومفيش أي براند محفوظ جواه.
 
 **المتطلبات:** تطبيق Claude للديسكتوب، وحساب Gemini متسجّل في البراوزر اللي جوّه التطبيق. مش محتاج API key.
 
