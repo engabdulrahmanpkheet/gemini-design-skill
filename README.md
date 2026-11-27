@@ -5,6 +5,8 @@ Send a page link, your logo, and a rough idea. Claude learns your brand's visual
 
 Works for **any brand, any industry, any language**. No brand is hard-coded in the skill; every brand is learned fresh from what you send.
 
+**Hands-free.** You send the brief; Claude does the rest. No uploading, dragging, clicking or approving during a run: reference images are injected into Gemini automatically, and finished designs are saved to your Downloads folder.
+
 > 🇪🇬 [النسخة العربية بالأسفل](#بالعربي)
 
 ---
@@ -76,6 +78,8 @@ Attach your logo and product photo, add your page link, and describe the post. F
 - يوريك البوست الجديد وسط بوستات صفحتك الحقيقية، عشان تتأكد إنه ماشي معاهم.
 
 بيشتغل مع **أي براند وأي مجال وأي لغة**، ومفيش أي براند محفوظ جواه.
+
+**من غير ما تلمس حاجة.** إنت تبعت الطلب، والباقي عليه: مش هتحتاج ترفع ملف أو تسحبه أو تضغط أو توافق على حاجة وهو شغال. صورة المنتج بتتحط في Gemini أوتوماتيك، والتصميمات النهائية بتتحفظ في فولدر Downloads عندك.
 
 **المتطلبات:** تطبيق Claude للديسكتوب، وحساب Gemini متسجّل في البراوزر اللي جوّه التطبيق. مش محتاج API key.
 
